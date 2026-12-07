@@ -55,8 +55,9 @@ public abstract class TrapDoorBlockMixin {
 
         if (placedState != null && placedState.hasProperty(TrapDoorProperties.VERTICAL)
                 && placedState.hasProperty(TrapDoorProperties.REVERSED)) {
-            boolean shiftDown = player != null && player.isShiftKeyDown();
-            boolean altDown = player != null && AltModifierState.isDown(player);
+            boolean enabled = player != null && AltModifierState.isEnabled(player);
+            boolean shiftDown = enabled && player.isShiftKeyDown();
+            boolean altDown = enabled && AltModifierState.isDown(player);
             callback.setReturnValue(TrapDoorOrientation.placementState(placedState, clickedFace, shiftDown, altDown));
         }
     }

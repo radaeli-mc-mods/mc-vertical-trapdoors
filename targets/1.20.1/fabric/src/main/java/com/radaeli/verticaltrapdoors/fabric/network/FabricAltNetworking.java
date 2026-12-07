@@ -14,14 +14,16 @@ public final class FabricAltNetworking {
 
     public static void register() {
         ServerPlayNetworking.registerGlobalReceiver(ALT_MODIFIER_ID, (server, player, handler, buffer, sender) -> {
-            if (buffer.readableBytes() != 1) {
+            if (buffer.readableBytes() != 2) {
                 return;
             }
-            // Fabric owns the buffer. Capture the value before leaving the network thread.
+            // Fabric owns the buffer. Capture the values before leaving the network thread.
             boolean down = buffer.readBoolean();
+            boolean enabled = buffer.readBoolean();
             server.execute(() -> {
                 if (handler.isAcceptingMessages()) {
                     AltModifierState.setServerDown(player, down);
+                    AltModifierState.setServerEnabled(player, enabled);
                 }
             });
         });

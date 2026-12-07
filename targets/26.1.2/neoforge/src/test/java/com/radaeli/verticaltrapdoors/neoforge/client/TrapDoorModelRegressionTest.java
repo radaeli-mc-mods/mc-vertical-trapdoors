@@ -1,17 +1,20 @@
 package com.radaeli.verticaltrapdoors.neoforge.client;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.radaeli.verticaltrapdoors.AltModifierState;
 import com.radaeli.verticaltrapdoors.TrapDoorOrientation;
 import com.radaeli.verticaltrapdoors.TrapDoorProperties;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import net.minecraft.SharedConstants;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
@@ -153,6 +156,41 @@ class TrapDoorModelRegressionTest {
         BlockStateModel original = models.get(vanillaState);
         TrapDoorModelEvents.applyModels(models, Map.of(VANILLA_ID, trapdoor, THIRD_PARTY_ID, trapdoor));
         assertSame(original, models.get(vanillaState));
+    }
+
+    @Test
+    void modifierToggleDefaultsEnabledAndIsolatesPlayersAndSides() {
+        AltModifierState.clearLocalState();
+        AltModifierState.clearServerState();
+        UUID playerOne = UUID.randomUUID();
+        UUID playerTwo = UUID.randomUUID();
+        try {
+            assertTrue(AltModifierState.isEnabled(true, playerOne));
+            assertTrue(AltModifierState.isEnabled(false, playerOne));
+
+            AltModifierState.setLocalEnabled(playerOne, false);
+            AltModifierState.setLocalDown(playerOne, true);
+            assertFalse(AltModifierState.isEnabled(true, playerOne));
+            assertTrue(AltModifierState.isEnabled(false, playerOne));
+            assertTrue(AltModifierState.isEnabled(true, playerTwo));
+
+            AltModifierState.setServerEnabled(playerOne, false);
+            AltModifierState.setServerDown(playerOne, true);
+            assertFalse(AltModifierState.isEnabled(false, playerOne));
+            assertTrue(AltModifierState.isEnabled(false, playerTwo));
+
+            AltModifierState.clearLocal(playerOne);
+            assertTrue(AltModifierState.isEnabled(true, playerOne));
+            assertFalse(AltModifierState.isDown(true, playerOne));
+            assertFalse(AltModifierState.isEnabled(false, playerOne));
+
+            AltModifierState.clearServer(playerOne);
+            assertTrue(AltModifierState.isEnabled(false, playerOne));
+            assertFalse(AltModifierState.isDown(false, playerOne));
+        } finally {
+            AltModifierState.clearLocalState();
+            AltModifierState.clearServerState();
+        }
     }
 
     private static Map<BlockState, BlockStateModel> modelsFor(TrapDoorBlock block, boolean dynamic) {

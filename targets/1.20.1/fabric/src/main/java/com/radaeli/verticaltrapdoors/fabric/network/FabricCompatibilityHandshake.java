@@ -14,7 +14,7 @@ import net.minecraft.server.network.ServerLoginPacketListenerImpl;
 
 /** Login must succeed before either peer starts exchanging block state IDs. */
 public final class FabricCompatibilityHandshake {
-    public static final int PROTOCOL = 1;
+    public static final int PROTOCOL = 2;
     public static final ResourceLocation CHANNEL =
             new ResourceLocation(VerticalTrapdoorsFabric.MOD_ID, "compatibility");
     public static final Component MISSING_MOD =

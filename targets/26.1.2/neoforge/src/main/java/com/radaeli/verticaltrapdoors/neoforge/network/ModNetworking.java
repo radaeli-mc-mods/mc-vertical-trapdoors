@@ -8,7 +8,7 @@ public final class ModNetworking {
     }
 
     public static void register(RegisterPayloadHandlersEvent event) {
-        event.registrar("1").playToServer(
+        event.registrar("2").playToServer(
                 AltModifierPayload.TYPE,
                 AltModifierPayload.STREAM_CODEC,
                 AltModifierPayload::handle

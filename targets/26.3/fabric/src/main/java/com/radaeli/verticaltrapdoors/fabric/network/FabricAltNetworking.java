@@ -14,18 +14,23 @@ public final class FabricAltNetworking {
     public static final CustomPacketPayload.Type<AltModifierPayload> ALT_MODIFIER_TYPE =
             new CustomPacketPayload.Type<>(ALT_MODIFIER_ID);
     public static final StreamCodec<RegistryFriendlyByteBuf, AltModifierPayload> ALT_MODIFIER_CODEC =
-            StreamCodec.composite(ByteBufCodecs.BOOL, AltModifierPayload::down, AltModifierPayload::new);
+            StreamCodec.composite(
+                    ByteBufCodecs.BOOL, AltModifierPayload::down,
+                    ByteBufCodecs.BOOL, AltModifierPayload::enabled,
+                    AltModifierPayload::new);
 
     private FabricAltNetworking() {}
 
     public static void register() {
         PayloadTypeRegistry.serverboundPlay().register(ALT_MODIFIER_TYPE, ALT_MODIFIER_CODEC);
         ServerPlayNetworking.registerGlobalReceiver(ALT_MODIFIER_TYPE,
-                (payload, context) -> context.server().execute(
-                        () -> AltModifierState.setServerDown(context.player(), payload.down())));
+                (payload, context) -> context.server().execute(() -> {
+                    AltModifierState.setServerDown(context.player(), payload.down());
+                    AltModifierState.setServerEnabled(context.player(), payload.enabled());
+                }));
     }
 
-    public record AltModifierPayload(boolean down) implements CustomPacketPayload {
+    public record AltModifierPayload(boolean down, boolean enabled) implements CustomPacketPayload {
         @Override
         public Type<? extends CustomPacketPayload> type() {
             return ALT_MODIFIER_TYPE;
