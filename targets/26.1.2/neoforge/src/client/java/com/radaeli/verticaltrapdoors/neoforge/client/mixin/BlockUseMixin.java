@@ -17,6 +17,6 @@ public abstract class BlockUseMixin {
     @Inject(method = "useItemOn", at = @At("HEAD"))
     private void verticalTrapdoors$syncAltBeforeBlockUse(LocalPlayer player, InteractionHand hand,
             BlockHitResult hit, CallbackInfoReturnable<InteractionResult> callback) {
-        AltInputSync.syncState();
+        AltInputSync.syncBeforeBlockUse();
     }
 }

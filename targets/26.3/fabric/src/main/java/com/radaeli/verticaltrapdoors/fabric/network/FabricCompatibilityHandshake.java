@@ -13,7 +13,7 @@ import com.radaeli.verticaltrapdoors.AltModifierState;
 
 /** Requires both peers to confirm the shared placement protocol before play. */
 public final class FabricCompatibilityHandshake {
-    public static final int PROTOCOL = 1;
+    public static final int PROTOCOL = 2;
     public static final Identifier CHANNEL = Identifier.fromNamespaceAndPath("verticaltrapdoors", "compatibility");
     public static final CustomPacketPayload.Type<CompatibilityPayload> TYPE = new CustomPacketPayload.Type<>(CHANNEL);
     public static final StreamCodec<io.netty.buffer.ByteBuf, CompatibilityPayload> CODEC =

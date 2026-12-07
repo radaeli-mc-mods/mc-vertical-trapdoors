@@ -14,7 +14,7 @@ import io.netty.buffer.ByteBuf;
 
 /** Requires a modded peer with the matching shared protocol before entering play. */
 public final class FabricCompatibilityHandshake {
-    public static final int PROTOCOL = 1;
+    public static final int PROTOCOL = 2;
     public static final ResourceLocation CHANNEL = ResourceLocation.fromNamespaceAndPath(
             "verticaltrapdoors", "compatibility");
     public static final CustomPacketPayload.Type<CompatibilityPayload> TYPE =

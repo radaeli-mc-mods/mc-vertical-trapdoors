@@ -36,6 +36,7 @@ sourceSets.main.java.exclude 'com/radaeli/verticaltrapdoors/AltModifierState.jav
 sourceSets.main.java.srcDir(rootProject.file('../26.1.2/compat/com/radaeli/verticaltrapdoors'))
 sourceSets.main.java.srcDir(rootProject.file('../26.1.2/src/main/java'))
 sourceSets.main.java.srcDir(rootProject.file('../../shared/src/main/java'))
+sourceSets.main.resources.srcDir(rootProject.file('../../shared/src/main/resources'))
 sourceSets.client.java.setSrcDirs([
     rootProject.file('fabric/src/client/java'),
     rootProject.file('../../shared/src/client/java')

@@ -156,6 +156,22 @@ def main() -> None:
         if any(name.startswith("META-INF/jarjar/") for name in names):
             fail("artifact bundles nested dependency metadata")
 
+        expected_lang_keys = (
+            "key.category.verticaltrapdoors.general",
+            f"key.{args.mod_id}.toggle_modifiers",
+            f"message.{args.mod_id}.modifiers_enabled",
+            f"message.{args.mod_id}.modifiers_disabled",
+        )
+        for locale in ("en_us", "pt_br"):
+            lang_path = f"assets/{args.mod_id}/lang/{locale}.json"
+            lang_data = json.loads(read_text(jar, lang_path))
+            if not isinstance(lang_data, dict):
+                fail(f"{lang_path} must be a JSON object")
+            for key in expected_lang_keys:
+                value = lang_data.get(key)
+                if not isinstance(value, str) or not value.strip():
+                    fail(f"{lang_path} missing non-empty translation for {key!r}")
+
         class_entries = [name for name in names if name.endswith(".class")]
         expected_major = args.java + 44
         majors = set()

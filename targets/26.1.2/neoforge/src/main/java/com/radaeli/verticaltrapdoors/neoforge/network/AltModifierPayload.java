@@ -9,13 +9,17 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-/** Synchronizes the client's momentary Alt key state before block placement. */
-public record AltModifierPayload(boolean down) implements CustomPacketPayload {
+/** Synchronizes the client's Alt key and modifier-toggle state before block placement. */
+public record AltModifierPayload(boolean down, boolean enabled) implements CustomPacketPayload {
     public static final Type<AltModifierPayload> TYPE = new Type<>(
             Identifier.fromNamespaceAndPath(VerticalTrapdoors.MOD_ID, "alt_modifier")
     );
     public static final StreamCodec<RegistryFriendlyByteBuf, AltModifierPayload> STREAM_CODEC =
-            StreamCodec.composite(ByteBufCodecs.BOOL, AltModifierPayload::down, AltModifierPayload::new);
+            StreamCodec.composite(
+                    ByteBufCodecs.BOOL, AltModifierPayload::down,
+                    ByteBufCodecs.BOOL, AltModifierPayload::enabled,
+                    AltModifierPayload::new
+            );
 
     @Override
     public Type<? extends CustomPacketPayload> type() {
@@ -23,6 +27,9 @@ public record AltModifierPayload(boolean down) implements CustomPacketPayload {
     }
 
     public static void handle(AltModifierPayload payload, IPayloadContext context) {
-        context.enqueueWork(() -> AltModifierState.setServerDown(context.player(), payload.down()));
+        context.enqueueWork(() -> {
+            AltModifierState.setServerDown(context.player(), payload.down());
+            AltModifierState.setServerEnabled(context.player(), payload.enabled());
+        });
     }
 }

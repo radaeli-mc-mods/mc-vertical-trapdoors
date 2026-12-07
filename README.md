@@ -18,10 +18,19 @@ When attached to a wall, vanilla trapdoors lie flat. **Vertical Trapdoors** lets
 - Hold **Alt** while placing it against a wall to make it open from right to left.
 - Place it without either modifier to keep the vanilla behavior.
 
+### Toggle modifiers anytime
+
+**Temporarily disable vertical placement when you want vanilla sneaking.**
+
+- Assign **Toggle vertical placement modifiers** under **Vertical Trapdoors** in **Options → Controls → Key Binds** (unbound by default).
+- Press your assigned key to turn the **Shift** and **Alt** modifiers off or back on, with a short action-bar message and sound cue confirming the current state.
+- While disabled, holding **Shift** or **Alt** places trapdoors normally—useful when sneaking to place a flat trapdoor against interactive blocks like chests or furnaces.
+
 <p align="center" style="background-color: #F4ECD0; text-align: center;"><img src="https://raw.githubusercontent.com/radaeli-mc-mods/mc-vertical-trapdoors/main/docs/gallery/section-titles/how-do-i-use-it.png" alt="HOW DO I USE IT?" width="371"></p>
 
 1. Aim at the side of a block where you want to attach a trapdoor.
 2. Hold **Shift** or **Alt** and place the trapdoor.
+3. *(Optional)* Bind **Toggle vertical placement modifiers** in **Options → Controls → Key Binds** and press it whenever you want to temporarily disable or re-enable **Shift** and **Alt** vertical placement.
 
 > **Heads up:** Clicking a block's top or bottom keeps the vanilla placement, even while holding a modifier.
 

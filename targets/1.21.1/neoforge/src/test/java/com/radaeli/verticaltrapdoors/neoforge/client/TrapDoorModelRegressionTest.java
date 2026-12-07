@@ -9,12 +9,14 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.EnumMap;
+import com.radaeli.verticaltrapdoors.AltModifierState;
 import com.radaeli.verticaltrapdoors.TrapDoorProperties;
 import com.radaeli.verticaltrapdoors.TrapDoorOrientation;
 import com.radaeli.verticaltrapdoors.neoforge.block.TrapDoorRegistrySnapshot;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import net.minecraft.SharedConstants;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.BlockModelShaper;
@@ -125,6 +127,41 @@ class TrapDoorModelRegressionTest {
         for (BlockState state : trapdoor.getStateDefinition().getPossibleStates()) {
             assertBox(bounds(models.get(key(state)).getQuads(state, null, RandomSource.create(1))),
                     bounds(reload.get(key(state)).getQuads(state, null, RandomSource.create(1))), state.toString());
+        }
+    }
+
+    @Test
+    void modifierToggleDefaultsEnabledAndIsolatesPlayersAndSides() {
+        AltModifierState.clearLocalState();
+        AltModifierState.clearServerState();
+        UUID playerOne = UUID.randomUUID();
+        UUID playerTwo = UUID.randomUUID();
+        try {
+            assertTrue(AltModifierState.isEnabled(true, playerOne));
+            assertTrue(AltModifierState.isEnabled(false, playerOne));
+
+            AltModifierState.setLocalEnabled(playerOne, false);
+            AltModifierState.setLocalDown(playerOne, true);
+            assertFalse(AltModifierState.isEnabled(true, playerOne));
+            assertTrue(AltModifierState.isEnabled(false, playerOne));
+            assertTrue(AltModifierState.isEnabled(true, playerTwo));
+
+            AltModifierState.setServerEnabled(playerOne, false);
+            AltModifierState.setServerDown(playerOne, true);
+            assertFalse(AltModifierState.isEnabled(false, playerOne));
+            assertTrue(AltModifierState.isEnabled(false, playerTwo));
+
+            AltModifierState.clearLocal(playerOne);
+            assertTrue(AltModifierState.isEnabled(true, playerOne));
+            assertFalse(AltModifierState.isDown(true, playerOne));
+            assertFalse(AltModifierState.isEnabled(false, playerOne));
+
+            AltModifierState.clearServer(playerOne);
+            assertTrue(AltModifierState.isEnabled(false, playerOne));
+            assertFalse(AltModifierState.isDown(false, playerOne));
+        } finally {
+            AltModifierState.clearLocalState();
+            AltModifierState.clearServerState();
         }
     }
 
