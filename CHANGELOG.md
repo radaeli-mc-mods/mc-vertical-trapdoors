@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.0] - 2026-12-07
+
+### Added
+
+- Added a remappable keybind (**Toggle vertical placement modifiers**, unbound by default) to enable or disable the Shift and Alt vertical placement modifiers across all supported Minecraft versions and loaders.
+
 ## [0.1.3] - 2026-11-10
 
 ### Added
